@@ -1,56 +1,65 @@
-# AgentEval
+# AgentEval — Engineering Reliable AI Agents
 
-Customer-support agent and evaluation project powered by SQLite database tools and LiteLLM function calling.
+**Building, evaluating, and continuously improving AI agents through systematic experimentation.**
 
-## Setup
+## 🎯 Project Goal
 
-1. Activate the virtual environment and install the package in editable mode:
+The goal of AgentEval is to build an evaluation framework that measures how reliably an AI agent performs tasks, uses tools, follows instructions, and avoids hallucinations.
 
-```powershell
-.venv\Scripts\Activate.ps1
-pip install -e .
-```
+Rather than judging an agent by whether its responses sound convincing, this project focuses on measurable performance: correctness, consistency, tool-use accuracy, policy compliance, and reliability across repeated executions.
 
-2. Configure your LLM provider credentials and settings in `.env` (see `.env.example`):
+The long-term objective is to create a framework that can identify agent failures, understand why they happen, and improve agent performance through controlled iterations without compromising previously working capabilities.
 
-```env
-LLM_MODEL=gpt-4o-mini
-LLM_TEMPERATURE=0.0
-LLM_TIMEOUT=30.0
-AGENT_MAX_STEPS=8
-OPENAI_API_KEY=your-api-key-here
-```
+## 🧠 What I'm Building
 
-3. Initialize/seed and verify the SQLite database:
+A tool-using customer support agent serves as the initial system under evaluation.
 
-```powershell
-python -m agent.db.seed
-python -m scripts.check_db
-```
+The agent interacts with structured customer, order, payment, and return data through tools. It follows deterministic business rules for return eligibility and refund calculations while using an LLM to understand requests, decide which tools to call, and communicate results.
 
-## Running the Customer-Support Agent CLI
+This provides a controlled environment for evaluating real agent behaviour.
 
-Run the agent from the project root with a customer query:
+## 🗺️ Development Roadmap
 
-```powershell
-python -m scripts.run_agent "Can I return order ORD1001 because it arrived damaged?"
-```
+| Milestone | Objective |
+|---|---|
+| M0 | Build a working agent and create 50 evaluation tasks |
+| M1 | Implement evaluation runner, trajectory logging, and repeatability measurements |
+| M2 | Develop layered evaluation graders |
+| M3 | Detect hallucinations and unsupported claims |
+| M4 | Validate LLM judges against human-labelled examples |
+| M5 | Analyse failures and develop a failure taxonomy |
+| M6 | Implement controlled, regression-aware agent improvement |
+| M7 | Introduce online evaluations, review queues, and monitoring dashboards |
 
-Additional CLI options:
+## ⚙️ Current Tech Stack
 
-```powershell
-# Interactive prompt mode
-python -m scripts.run_agent
+- **Language:** Python
+- **LLM Integration:** LiteLLM
+- **Model Provider:** Groq
+- **Model:** GPT-OSS-20B
+- **Validation:** Pydantic
+- **Database:** SQLite
+- **Testing:** Pytest
+- **Environment:** Python virtual environment
 
-# Override model or step limit
-python -m scripts.run_agent --model gpt-4o-mini --max-steps 8 "What is the refund amount for ORD1004?"
+## 🔬 Engineering Principles
 
-# Output raw JSON result and execution trace
-python -m scripts.run_agent --json "Check order ORD1002 return eligibility"
-```
+- Deterministic business logic for critical operations.
+- LLM-driven reasoning and tool selection.
+- Structured tool execution and trajectory tracking.
+- Reproducible evaluation datasets.
+- Separate development and frozen holdout tasks.
+- Regression testing before accepting improvements.
+- Evidence-based measurement instead of subjective response quality.
 
-## Running Tests
+## 📈 Long-Term Vision
 
-```powershell
-pytest -v
-```
+Move beyond building agents that simply work toward building agents whose reliability can be measured, explained, tested, and improved.
+
+**The central question behind this project:**
+
+*How do we know an AI agent is actually reliable, and how can we systematically make it better?*
+
+---
+
+**Status:** In Progress — M0: Agent Development and Evaluation Dataset.
